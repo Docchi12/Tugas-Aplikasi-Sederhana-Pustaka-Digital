@@ -6,7 +6,13 @@ public class koleksi {
 
     koleksi(String judul, int tahunTerbit) throws IllegalAccessException{
         this.judul = judul;
-        setTahunTerbit(tahunTerbit);
+        if(tahunTerbit <= 2026){
+            this.tahunTerbit = tahunTerbit;
+        } else {
+            throw new IllegalAccessException("Data yang Anda masukkan tahunnya tidak valid");
+        }
+        display();
+
     }
 
     public String getJudul(){
